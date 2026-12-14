@@ -19,20 +19,27 @@ def extract_characters(story_text: str) -> list:
     """
 
     prompt = f"""
-Given the following story, identify the main characters (which can be people, animals, or objects). For each character, provide a short, consistent visual description for image generation. Also, determine the likely ethnicity based on context, names, or setting (e.g., "Indian", "European", "unspecified"). The character_id should be a lowercase, snake_case version of the character's name.
+Given the following story, identify the main characters (which can be people, animals, or objects). For each character, provide a detailed, consistent visual description suitable for a text-to-image AI. This description is critical for maintaining character consistency across multiple images.
+
+Key instructions for the description:
+- **Be Specific:** Instead of "a man", say "a man in his late 20s with short brown hair, a clean-shaven face, and wearing a blue jacket".
+- **Include Key Features:** Mention hair color and style, eye color, facial features, build, and any signature clothing or accessories mentioned in the story.
+- **Be Reusable:** The description should be a self-contained paragraph that can be used in different scenes to generate the same person.
+
+Also, determine the likely ethnicity based on context, names, or setting (e.g., "Indian", "European", "unspecified"). The character_id should be a lowercase, snake_case version of the character's name.
 
 Story:
 ---
 {story_text}
 ---
 
-Expected output (JSON format):
+Expected output (a single JSON object):
 {{
   "characters": [
     {{
       "character_id": "character_name_in_snake_case",
       "name": "Character Name",
-      "description": "A short, consistent visual description.",
+      "description": "A detailed and reusable visual description focusing on face, hair, clothing, and unique identifiers.",
       "ethnicity": "e.g., Indian, European, unspecified"
     }}
   ]

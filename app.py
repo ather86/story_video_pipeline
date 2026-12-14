@@ -19,6 +19,61 @@ from pipeline.stitcher import stitch_final_video
 # --- AGENT CONFIG ---
 MAX_RETRIES = 2
 
+# --- SESSION STATE ---
+# Initialize session state for the final video path to prevent media player errors on rerun.
+if "final_video_path" not in st.session_state:
+    st.session_state.final_video_path = None
+
+# --- HELPER FUNCTIONS ---
+def generate_social_media_post(story_text: str, manifest: dict) -> dict:
+    """
+    Uses an LLM to generate a title, description, and hashtags for a social media post
+    based on the story and its generated scenes.
+    """
+    narration_texts = [scene["narration"]["text"] for scene in manifest.get("scenes", [])]
+    full_narration = " ".join(narration_texts)
+
+    prompt = f"""
+You are a social media manager. Your task is to create a compelling title, a concise description, and relevant hashtags for a short video based on the following story and its narration.
+
+Story:
+---
+{story_text}
+---
+
+Video Narration:
+---
+{full_narration}
+---
+
+Provide the output as a JSON object with the following keys:
+- `title`: A catchy title for the video (max 15 words).
+- `description`: A brief, engaging description of the video (max 50 words).
+- `hashtags`: A comma-separated string of relevant hashtags (e.g., "#story #adventure #AIgenerated").
+"""
+    try:
+        print("[APP] Generating social media post details...")
+        llm_output = call_ollama(prompt, format='json')
+        print("[APP] ✓ Successfully generated social media post details.")
+        return llm_output
+    except (ConnectionError, ValueError) as e:
+        print(f"[APP][ERROR] Failed to generate social media post details with LLM: {e}")
+        return {"title": "Generated Title (LLM Failed)", "description": "Generated Description (LLM Failed)", "hashtags": "#error #AI"}
+
+def save_post_details(run_id: str, post_details: dict) -> Path:
+    """Saves the generated social media post details to a text file."""
+    output_dir = Path("outputs/posts")
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    file_path = output_dir / f"{run_id}_post.txt"
+    with open(file_path, "w", encoding="utf-8") as f:
+        f.write(f"Title:\n{post_details.get('title', '')}\n\n")
+        f.write(f"Description:\n{post_details.get('description', '')}\n\n")
+        f.write(f"Hashtags:\n{post_details.get('hashtags', '')}\n")
+
+    print(f"[APP] ✓ Social media post details saved to {file_path}")
+    return file_path
+
 st.set_page_config(page_title="Story → Video Agent", layout="wide")
 
 st.title("🎬 Story → Video Agent")
@@ -51,6 +106,23 @@ with st.sidebar:
 
     st.divider()
 
+    # --- NEW: Video Output Settings ---
+    st.header("🎬 Video Output Settings")
+    PLATFORM_ASPECT_RATIOS = {
+        "YouTube (16:9)": "16:9",
+        "Instagram (1:1)": "1:1",
+        "Facebook (16:9)": "16:9",
+        "LinkedIn (1:1)": "1:1",
+    }
+    selected_platform_display = st.selectbox(
+        "📺 Target Platform & Aspect Ratio",
+        options=list(PLATFORM_ASPECT_RATIOS.keys()),
+        index=0, # Default to YouTube 16:9
+        help="Select the target platform to set the video's aspect ratio."
+    )
+
+    st.divider()
+
     # --- NEW: Character Ethnicity Control ---
     st.header("👥 Character Settings")
     selected_ethnicity = st.selectbox(
@@ -79,7 +151,7 @@ with st.sidebar:
     if tts_model:
         available_speakers = list(tts_model.synthesizer.tts_model.speaker_manager.name_to_id)
 
-    default_narrator = "Claribel Dervla"
+    default_narrator = "Kumar Dahl"
     default_index = 0
     if available_speakers and default_narrator in available_speakers:
         default_index = available_speakers.index(default_narrator)
@@ -99,10 +171,24 @@ with st.sidebar:
         help="Select the language for the narration. If you select Hindi, please provide the story in Hindi for best results."
     )
 
+    st.divider()
+
+    # --- NEW: Background Music Selection ---
+    st.header("🎵 Background Music")
+    MUSIC_DIR = Path("assets/music")
+    if not MUSIC_DIR.exists():
+        MUSIC_DIR.mkdir(parents=True)
+
+    music_files = ["None"] + [f.name for f in MUSIC_DIR.glob("*.mp3")]
+    selected_music = st.selectbox(
+        "Choose background music",
+        options=music_files,
+        help="Place MP3 files in the 'assets/music' folder. The music will be looped or trimmed to fit the video length."
+    )
 
     skip_images = st.checkbox("⚡ Skip Image Generation", value=False)
     skip_audio = st.checkbox("🔇 Skip Audio Generation", value=False)
-    animate_scenes = st.checkbox("✨ Animate Scenes (slow, requires high VRAM)", value=False)
+    animate_scenes = st.checkbox("✨ Add Camera Animation (AI-Planned)", value=True, help="Uses an LLM to plan camera movements (pan/zoom) for each scene. Fast and professional.")
 
 story_text = st.text_area(
     "Enter your story",
@@ -116,6 +202,9 @@ if st.button("🚀 Run Agentic Pipeline"):
     if not story_text.strip():
         st.warning("Please enter a story.")
         st.stop()
+
+    # --- NEW: Clear previous video from display ---
+    st.session_state.final_video_path = None
 
     # --- NEW: Sanitize text at the very beginning ---
     # This prevents issues with special characters (e.g., unicode bold) confusing the LLM planner.
@@ -132,9 +221,9 @@ if st.button("🚀 Run Agentic Pipeline"):
     with st.spinner("🧠 Planner Agent is breaking down the story..."):
         try:
             # The planner writes the manifest and also returns it.
-            manifest = run_planner(sanitized_story, language=selected_language_name, ethnicity_hint=selected_ethnicity)
+            manifest = run_planner(sanitized_story, language=selected_language_name, ethnicity_hint=selected_ethnicity, platform=selected_platform_display)
         except (ConnectionError, ValueError) as e:
-            st.error(f"**Planning Agent Failed:** {e}")
+            st.error(f"**Planning Agent Failed:** {e}") # type: ignore
             st.error("The pipeline cannot start without a valid plan. Please ensure your Ollama server is running and the model is available.")
             st.stop()
 
@@ -148,6 +237,23 @@ if st.button("🚀 Run Agentic Pipeline"):
     }
 
     st.success("✅ Story planning complete.")
+
+    # --- NEW: Generate Social Media Post ---
+    st.subheader("📝 Generating Social Media Post Details...")
+    with st.spinner("Generating title and description..."):
+        try:
+            generated_post_details = generate_social_media_post(sanitized_story, manifest)
+
+            # --- NEW: Save post details to file ---
+            post_file_path = save_post_details(run_id, generated_post_details)
+
+            st.success(f"✅ Social media post details generated and saved to `{post_file_path}`.")
+            st.subheader("Generated Post Details:")
+            st.text_area("Suggested Title", value=generated_post_details.get("title", ""), height=50)
+            st.text_area("Suggested Description", value=generated_post_details.get("description", ""), height=150)
+            st.text_area("Suggested Hashtags", value=generated_post_details.get("hashtags", ""), height=50)
+        except Exception as e:
+            st.error(f"Failed to generate social media post details: {e}")
     with st.expander("📚 View Scene Manifest"):
         st.json(manifest)
 
@@ -261,25 +367,37 @@ Respond with a single JSON object containing:
         # 5️⃣ STITCH FINAL VIDEO
         # -------------------------------
         with st.spinner("🧩 Stitching final video..."):
-            final_path = stitch_final_video(run_id, manifest)
+            # --- NEW: Pass selected music to stitcher ---
+            music_path = None
+            if selected_music != "None":
+                music_path = MUSIC_DIR / selected_music
+
+            final_path = stitch_final_video(run_id, manifest, music_path=music_path)
         st.success("✅ Final video stitched.")
-
-        st.balloons()
-        st.header("🎉 Pipeline Completed Successfully!", anchor=False)
-
-        # -------------------------------
-        # PREVIEW
-        # -------------------------------
-        if Path(final_path).exists():
-            st.video(str(final_path))
-            st.download_button(
-                "⬇️ Download Final Video",
-                data=open(final_path, "rb"),
-                file_name=f"{run_id}_final.mp4",
-                mime="video/mp4"
-            )
+        
+        # --- NEW: Set session state and rerun to display video cleanly ---
+        st.session_state.final_video_path = str(final_path)
+        st.rerun()
 
     except (RuntimeError, FileNotFoundError, ConnectionError) as e:
         st.error(f"**A critical error occurred in the pipeline:** {e}")
         st.info("The agentic pipeline has been halted. Please check the logs and your service connections (Ollama, ComfyUI).")
         st.stop()
+
+# --- NEW: Display video outside the main button logic ---
+# This ensures the video player is handled correctly across reruns.
+if st.session_state.final_video_path:
+    final_path = st.session_state.final_video_path
+    if Path(final_path).exists():
+        st.balloons()
+        st.header("🎉 Pipeline Completed Successfully!", anchor=False)
+        st.video(final_path)
+        st.download_button(
+            "⬇️ Download Final Video",
+            data=open(final_path, "rb"),
+            file_name=Path(final_path).name,
+            mime="video/mp4"
+        )
+    else:
+        st.warning("The previously generated video file could not be found. It may have been deleted.")
+        st.session_state.final_video_path = None

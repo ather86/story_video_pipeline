@@ -14,7 +14,7 @@
 ## Key Files & Patterns
 
 ### Semantic/Story Architecture
-- [pipeline/planner.py](../pipeline/planner.py): Converts story text to structured `scene_manifest.json` — ONE sentence = ONE scene, max 5 scenes, stores ONLY story facts (no model/seed leakage)
+- pipeline/planner.py: Uses a local LLM (via Ollama) to convert story text into a structured `scene_manifest.json`. It is prompted to break the story into a logical sequence of scenes, ensuring the entire narrative is covered without artificial limits on scene count.
 - [schemas/scene_manifest.json](../schemas/scene_manifest.json): Central contract — contains video metadata, global style, character definitions, and per-scene visual/narration/emotion facts
 - **Pattern:** Story data flows through schema; each stage reads it deterministically
 

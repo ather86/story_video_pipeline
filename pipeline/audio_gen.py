@@ -33,14 +33,14 @@ MODEL_NAME = "tts_models/multilingual/multi-dataset/xtts_v2"
 # --- NEW: Voice Configuration ---
 # Define preferred voices here. These names must match the available speakers from the model.
 VOICE_CONFIG = {
-    "narrator": "Claribel Dervla",
+    "narrator": "Kumar Dahl",
     "character_voices": [
         # Female
         "Daisy Studious", "Gracie Wise", "Tammie Ema", "Alison Dietlinde",
         "Gitta Nikolina", "Helena Waldeck",
         # Male
         "Andrew Chipper", "Badr Odhiambo", "Dionisio Schuyler", "Royston Min",
-        "Viktor Eka", "Sumesh Kumar" # Adding more diverse names
+        "Viktor Eka", "Sumesh Kumar", "Kumar Dahl"
     ]
 }
 

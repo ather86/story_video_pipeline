@@ -9,6 +9,7 @@ with open("schemas/scene_manifest.json", "r") as f:
 
 scenes = manifest["scenes"]
 global_style = manifest["global_style"]
+aspect_ratio = manifest.get("video_meta", {}).get("aspect_ratio", "16:9")
 
 # Build character lookup map
 character_map = {c["character_id"]: c for c in manifest["characters"]}
@@ -32,7 +33,8 @@ for scene in scenes:
         api_workflow_path="comfy/workflows/image_netayume_lumina_t2i_api.json",
         prompts=prompt,
         run_id=run_id,
-        scene_id=scene_id
+        scene_id=scene_id,
+        aspect_ratio=aspect_ratio
     )
 
 print("Images generated for run:", run_id)

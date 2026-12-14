@@ -1,9 +1,9 @@
 {
   "video_meta": {
     "title": "AI Agent Story to Video",
-    "platform": "linkedin",
-    "aspect_ratio": "1:1",
-    "total_duration_sec": 56
+    "platform": "YouTube (16:9)",
+    "aspect_ratio": "16:9",
+    "total_duration_sec": 96
   },
   "global_style": {
     "visual_style": "clean digital illustration",
@@ -13,417 +13,326 @@
   },
   "characters": [
     {
-      "character_id": "pandu",
-      "name": "Pandu",
-      "description": "An elderly man with a gaunt face and a white beard.",
-      "ethnicity": "Indian"
+      "character_id": "miser_man_in_snake_case",
+      "name": "The Miser Man",
+      "description": "A man in his late 40s with short gray hair, a thinning beard, and a clean-shaven face. He has a round, weathered complexion with prominent wrinkles around the eyes. He is of European ethnicity with a medium build and stands at about 5'9\". He typically wears simple, worn-out clothing such as a faded brown shirt and dark pants, often accompanied by a pair of thick-rimmed glasses perched on his nose.",
+      "ethnicity": "European"
     },
     {
-      "character_id": "dhrtarashtra",
-      "name": "Dhritarashtra",
-      "description": "A middle-aged man with a stern expression, wearing a traditional Indian garment.",
-      "ethnicity": "Indian"
-    },
-    {
-      "character_id": "yudhisthir",
-      "name": "Yudhisthir",
-      "description": "A young adult man with a compassionate face and a crown on his head.",
-      "ethnicity": "Indian"
-    },
-    {
-      "character_id": "duryodhan",
-      "name": "Duryodhana",
-      "description": "An older man with a strong jawline, wearing traditional Indian attire.",
-      "ethnicity": "Indian"
-    },
-    {
-      "character_id": "krsna",
-      "name": "Krishna",
-      "description": "A divine-looking figure with dark skin and a peaceful expression, dressed in traditional Indian attire.",
-      "ethnicity": "Indian"
-    },
-    {
-      "character_id": "arjun",
-      "name": "Arjuna",
-      "description": "A young adult man with a calm face, wearing traditional Indian attire and holding a bow.",
-      "ethnicity": "Indian"
+      "character_id": "neighbor_in_snake_case",
+      "name": "The Neighbor",
+      "description": "A man in his mid-30s with short, dark hair and a neatly trimmed beard. He has a smooth, olive-toned complexion and piercing brown eyes. His build is lean and athletic, standing at around 6'1\" tall. He often wears casual but well-fitted clothing such as a white T-shirt and light gray pants, giving off an air of confidence and wisdom.",
+      "ethnicity": "unspecified"
     }
   ],
   "scenes": [
     {
       "scene_id": 1,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "an ancient Indian village",
+        "environment": "a small town",
         "characters_present": [
-          "pandu",
-          "dhrtarashtra"
+          "miser_man_in_snake_case"
         ],
         "key_objects": [
-          "two brothers, Pandu and Dhritarashtra"
+          "the man"
         ],
-        "action": "Establishing shot of the two brothers",
+        "action": "Introduction to the main character's life.",
         "camera": "static shot"
       },
-      "emotion": "nostalgic",
+      "animation": {
+        "type": "slow_zoom_in"
+      },
+      "emotion": "introducing",
       "importance": "high",
-      "negative_prompt_keywords": [
-        "modern"
-      ],
+      "negative_prompt_keywords": [],
       "narration": {
-        "text": "यह कहानी महाभारत से है, पाण्डु और धृतराष्ट्र नाम के दो भाई थे।",
+        "text": "Once upon a time, there lived a man in a small town.",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 2,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a royal court",
+        "environment": "the man's daily routine",
         "characters_present": [
-          "pandu",
-          "dhrtarashtra"
+          "miser_man_in_snake_case"
         ],
         "key_objects": [
-          "Pandu on the throne",
-          "Dhritarashtra watching"
+          "his gold",
+          "money"
         ],
-        "action": "A shot of Pandu sitting on the throne, with Dhritarashtra observing",
+        "action": "Showcasing the miser's habits.",
         "camera": "static shot"
       },
-      "emotion": "regal",
+      "animation": {
+        "type": "slow_zoom_in"
+      },
+      "emotion": "frugal",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "ध्रतराष्ट्र पाण्डु से बड़े थे पर वो देख नहीं सकते थे इसलिए पाण्डु राजा बने।",
+        "text": "The man was a miser. He used to collect all his earnings and spent very little.",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 3,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a palace with family members",
+        "environment": "the miser's obsession with gold",
         "characters_present": [
-          "pandu",
-          "dhrtarashtra",
-          "yudhisthir",
-          "duryodhan",
-          "arjun",
-          "krsna"
+          "miser_man_in_snake_case"
         ],
         "key_objects": [
-          "Pandu's five sons, the Pandavas",
-          "Dhritarashtra's hundred sons, the Kauravas"
+          "his gold",
+          "treasure"
         ],
-        "action": "A shot of both families gathered together",
+        "action": "Highlighting the significance of gold in his life.",
         "camera": "static shot"
       },
-      "emotion": "joyful",
+      "animation": {
+        "type": "slow_zoom_in"
+      },
+      "emotion": "love",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "पाण्डु के पाँच पुत्र थे जिन्हें पांडव कहा जाता था और धृतराष्ट्र के सौ पुत्र थे जिन्हें कौरव कहा जाता था।",
+        "text": "He loved his gold more than anything else.",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 4,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a sickbed with Pandu",
+        "environment": "the miser's garden",
         "characters_present": [
-          "pandu",
-          "yudhisthir",
-          "duryodhan",
-          "arjun",
-          "krsna"
+          "miser_man_in_snake_case"
         ],
         "key_objects": [
-          "Pandu's illness",
-          "his sons gathered around"
+          "his gold",
+          "garden"
         ],
-        "action": "A shot of Pandu in his final moments, surrounded by his family",
+        "action": "Showcasing the miser's hiding place.",
         "camera": "static shot"
       },
-      "emotion": "sad",
+      "animation": {
+        "type": "dramatic_zoom_in"
+      },
+      "emotion": "hiding",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "पाण्डु बीमार रहते थे और जल्दी ही उनकी मृत्यु हो गई।",
+        "text": "So he decided and buried all his gold in a secret spot in his garden.",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 5,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a royal court with Dhritarashtra and the Pandavas/Kauravas",
+        "environment": "the miser's daily ritual",
         "characters_present": [
-          "dhrtarashtra",
-          "yudhisthir",
-          "duryodhan",
-          "arjun",
-          "krsna"
+          "miser_man_in_snake_case"
         ],
         "key_objects": [
-          "Dhritarashtra, the new king",
-          "the Pandavas and Kauravas under his care"
+          "his gold",
+          "garden"
         ],
-        "action": "A shot of Dhritarashtra taking over as the new ruler",
+        "action": "Revealing the miser's repetitive behavior.",
         "camera": "static shot"
       },
-      "emotion": "regal",
+      "animation": {
+        "type": "slow_zoom_in"
+      },
+      "emotion": "repetitive",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "पाण्डु की मृत्यु के बाद धृतराष्ट्र राजा बने और उन्होंने पांडवों और कौरवों की परवरिश की।",
+        "text": "Each day, he would dig it up, count it, and then bury it again.",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 6,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a palace with Yudhisthir",
+        "environment": "the miser's daily count",
         "characters_present": [
-          "yudhisthir",
-          "duryodhan",
-          "arjun",
-          "krsna"
+          "miser_man_in_snake_case"
         ],
         "key_objects": [
-          "Yudhisthir, the future king",
-          "his brothers gathered around"
+          "his gold",
+          "thief"
         ],
-        "action": "A shot of Yudhisthir being recognized as the next king",
+        "action": "The thief's discovery of the hidden treasure.",
         "camera": "static shot"
       },
-      "emotion": "hopeful",
+      "animation": {
+        "type": "dramatic_zoom_in"
+      },
+      "emotion": "surprise",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "धृतराष्ट्र के बाद पांडवों के बड़े भाई युधिष्ठिर को राजा बनना था।",
+        "text": "One day, as per his daily ritual, the miser man was counting his gold, a thief saw everything.",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 7,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a palace with Duryodhana and Yudhisthir",
-        "characters_present": [
-          "duryodhan",
-          "yudhisthir",
-          "arjun",
-          "krsna"
-        ],
+        "environment": "the miser's garden at night",
+        "characters_present": [],
         "key_objects": [
-          "Duryodhana's jealousy",
-          "Yudhisthir's determination"
+          "his gold",
+          "thief"
         ],
-        "action": "A shot of Duryodhana's resentment towards Yudhisthir",
+        "action": "The theft of the miser's treasure.",
         "camera": "static shot"
       },
-      "emotion": "tense",
+      "animation": {
+        "type": "dramatic_zoom_in"
+      },
+      "emotion": "betrayal",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "पर कौरवों का बड़ा भाई दुर्योधन, युधिष्ठिर से जलता था और खुद राजा बनना चाहता था।",
+        "text": "That same night the thief snuck into the garden, dug up the gold, and took it away.",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 8,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a game board with the Pandavas and Kauravas",
-        "characters_present": [
-          "duryodhan",
-          "yudhisthir",
-          "arjun",
-          "krsna"
-        ],
+        "environment": "the miser's emotional state",
+        "characters_present": [],
         "key_objects": [
-          "the dice game",
-          "Duryodhana's cheating"
+          "his gold",
+          "the miser"
         ],
-        "action": "A shot of Duryodhana manipulating the game",
+        "action": "Showing the miser's emotional distress.",
         "camera": "static shot"
       },
-      "emotion": "upset",
+      "animation": {
+        "type": "slow_zoom_in"
+      },
+      "emotion": "sadness",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "दुर्योधन ने चालाकी से युधिष्ठिर को एक खेल (चौसर) में हराया।",
+        "text": "The miser was devastated. He started crying aloud.",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 9,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a forest with the Pandavas and Droupadi",
-        "characters_present": [
-          "duryodhan",
-          "yudhisthir",
-          "arjun",
-          "krsna",
-          "drupad"
-        ],
+        "environment": "the scene of the neighbor's inquiry",
+        "characters_present": [],
         "key_objects": [
-          "the exiled Pandavas",
-          "Droupadi's sadness"
+          "the miser",
+          "his neighbour"
         ],
-        "action": "A shot of the Pandavas being sent to exile",
+        "action": "The neighbor's concern for the miser.",
         "camera": "static shot"
       },
-      "emotion": "sorrowful",
+      "animation": {
+        "type": "slow_zoom_in"
+      },
+      "emotion": "concerned",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "खेल की शर्त के हिसाब से दुर्योधन खुद राजा बन गया और पांडवो को उनकी पत्नी द्रौपदी के साथ जंगल भेज दिया।",
+        "text": "Upon hearing his cries, the miser’s neighbour enquired, “What happened? why are you crying so loud?",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 10,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a royal court with the Pandavas and Yudhisthir",
-        "characters_present": [
-          "yudhisthir",
-          "duryodhan",
-          "arjun",
-          "krsna"
-        ],
+        "environment": "the scene of the neighbor's reaction",
+        "characters_present": [],
         "key_objects": [
-          "the Pandavas' return",
-          "Yudhisthir's determination"
+          "his gold",
+          "the neighbor"
         ],
-        "action": "A shot of the Pandavas returning to reclaim their kingdom",
+        "action": "Revealing the neighbor's shock and concern.",
         "camera": "static shot"
       },
-      "emotion": "determined",
+      "animation": {
+        "type": "dramatic_zoom_in"
+      },
+      "emotion": "shocked",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "जंगल में अपना समय पूरा करने के बाद पांडव वापस आए और उन्होंने अपने हिस्से का राज्य माँगा।",
+        "text": "The miser told the neighbour that his golden treasure has been stolen.",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 11,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a palace with Duryodhana and the Pandavas",
-        "characters_present": [
-          "duryodhan",
-          "yudhisthir",
-          "arjun",
-          "krsna"
-        ],
+        "environment": "the neighbor's suggestion",
+        "characters_present": [],
         "key_objects": [
-          "Duryodhana's refusal",
-          "the Pandavas' disappointment"
+          "his gold",
+          "the neighbor"
         ],
-        "action": "A shot of Duryodhana refusing to give up his kingdom",
+        "action": "The neighbor's advice on securing the treasure.",
         "camera": "static shot"
       },
-      "emotion": "bitter",
+      "animation": {
+        "type": "slow_zoom_in"
+      },
+      "emotion": "practical",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "पर दुर्योधन ने उन्हें राज्य देने से मना कर दिया।",
+        "text": "“Why didn’t you keep the gold inside the house? It would have been easier for you to access it when you have to buy something, and it would have been ever difficult for the thief to steal it,” the neighbour asked.",
         "voice": "male",
         "pace": "normal"
       }
     },
     {
       "scene_id": 12,
-      "duration_sec": 4,
+      "duration_sec": 8,
       "visual": {
-        "environment": "a battlefield with the Pandavas and Kauravas",
-        "characters_present": [
-          "yudhisthir",
-          "duryodhan",
-          "arjun",
-          "krsna"
-        ],
+        "environment": "the neighbor's rebuke",
+        "characters_present": [],
         "key_objects": [
-          "the warring armies",
-          "Krishna's presence"
+          "his gold",
+          "the neighbor"
         ],
-        "action": "A shot of the two armies engaging in battle",
+        "action": "The neighbor's criticism of the miser's actions.",
         "camera": "static shot"
       },
-      "emotion": "warlike",
+      "animation": {
+        "type": "dramatic_zoom_in"
+      },
+      "emotion": "critical",
       "importance": "high",
       "negative_prompt_keywords": [],
       "narration": {
-        "text": "पांडव और कौरव युद्ध करके इस मामले को सुलझाने का फैसला किया।",
-        "voice": "male",
-        "pace": "normal"
-      }
-    },
-    {
-      "scene_id": 13,
-      "duration_sec": 4,
-      "visual": {
-        "environment": "the Kurukshetra battlefield with the Pandavas and Kauravas",
-        "characters_present": [
-          "yudhisthir",
-          "duryodhan",
-          "arjun",
-          "krsna"
-        ],
-        "key_objects": [
-          "Krishna's chariot",
-          "Arjuna's hesitation"
-        ],
-        "action": "A shot of the two armies facing off on the battlefield",
-        "camera": "static shot"
-      },
-      "emotion": "intense",
-      "importance": "high",
-      "negative_prompt_keywords": [],
-      "narration": {
-        "text": "पांडव और कौरव युद्ध के लिए कुरुक्षेत्र के मैदान में आमने-सामने आए।",
-        "voice": "male",
-        "pace": "normal"
-      }
-    },
-    {
-      "scene_id": 14,
-      "duration_sec": 4,
-      "visual": {
-        "environment": "Krishna's chariot with Arjuna",
-        "characters_present": [
-          "krsna",
-          "arjun"
-        ],
-        "key_objects": [
-          "Krishna as a charioteer",
-          "Arjuna's conflicted expression"
-        ],
-        "action": "A shot of Krishna guiding Arjuna's chariot",
-        "camera": "static shot"
-      },
-      "emotion": "thoughtful",
-      "importance": "high",
-      "negative_prompt_keywords": [],
-      "narration": {
-        "text": "श्रीकृष्ण पांडवों के तीसरे भाई अर्जुन के सारथी थे।",
+        "text": "“Buy something? I never use my money to buy anything. And I was never going to spend the gold that I had saved,” the neighbour replied, “If that was the case, then probably you should’ve saved the stones instead, the gold was not worth saving anyway.”",
         "voice": "male",
         "pace": "normal"
       }
